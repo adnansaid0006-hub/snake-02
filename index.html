@@ -1,0 +1,2505 @@
+<!doctype html>
+<html lang="ur" dir="ltr" data-theme="lcd">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Snake II</title>
+  <meta name="description" content="Classic Nokia Snake II with 12 challenging maze levels, authentic snake graphics, Urdu/English support, mobile D-pad and swipe controls, and full offline play." />
+  <meta property="og:title" content="Snake II" />
+  <meta property="og:description" content="Classic Nokia Snake II with 12 challenging maze levels, authentic snake graphics, Urdu/English support, mobile D-pad and swipe controls, and full offline play." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#222820" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Snake II" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --font-ui: 'Noto Naskh Arabic', 'Segoe UI', system-ui, -apple-system, Tahoma, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', 'Menlo', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Classic Nokia 3310 Green LCD */
+    html[data-theme="lcd"] {
+      --page-a: #cfd4be;
+      --page-b: #b4baa0;
+      --shell: #2c3529;
+      --shell-edge: #465341;
+      --shell-hi: rgba(255, 255, 255, 0.08);
+      --shell-shadow: 0 22px 48px rgba(15, 22, 12, 0.34), 0 4px 12px rgba(15, 22, 12, 0.22);
+      --bezel: #1d231b;
+      --bezel-edge: #394435;
+      --ui-text: #e2ebd0;
+      --ui-muted: #a1ae8f;
+      --btn: #353f32;
+      --btn-hover: #445040;
+      --btn-down: #181e16;
+      --btn-line: #515e4c;
+
+      --lcd: #9bbc0f;
+      --lcd-alt: #92b30d;
+      --lcd-grid: rgba(15, 56, 15, 0.09);
+      --ink: #0f380f;
+      --ink-mid: #306230;
+      --ink-soft: #6c8d17;
+      --ghost: rgba(15, 56, 15, 0.14);
+      --bevel: #8bac0f;
+      --apple: #0f380f;
+      --apple-leaf: #306230;
+      --bonus: #0f380f;
+      --danger: #0f380f;
+      --hud-bg: #8eae0e;
+      --hud-line: rgba(15, 56, 15, 0.32);
+
+      --sheet-bg: rgba(155, 188, 15, 0.96);
+      --sheet-card: rgba(145, 178, 14, 0.99);
+      --sheet-ink: #0f380f;
+      --sheet-muted: #244f24;
+      --sheet-line: rgba(15, 56, 15, 0.36);
+      --cta-bg: #0f380f;
+      --cta-ink: #a9cb1c;
+      --cta-hover: #1a4f1a;
+
+      --dpad-bg: #232a21;
+      --dpad-edge: #465341;
+      --dpad-ink: #e2ebd0;
+      --dpad-on: #9bbc0f;
+      --dpad-on-ink: #0f380f;
+      --flash-crash: rgba(15, 56, 15, 0.85);
+      --flash-clear: rgba(235, 255, 145, 0.55);
+    }
+
+    /* Dark OLED Neon */
+    html[data-theme="neon"] {
+      --page-a: #0a1015;
+      --page-b: #05080b;
+      --shell: #131b23;
+      --shell-edge: #243340;
+      --shell-hi: rgba(52, 211, 153, 0.06);
+      --shell-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(52, 211, 153, 0.08);
+      --bezel: #0d1319;
+      --bezel-edge: #21303d;
+      --ui-text: #e6f1f6;
+      --ui-muted: #8aa0b2;
+      --btn: #1c2732;
+      --btn-hover: #263544;
+      --btn-down: #0e141b;
+      --btn-line: #314456;
+
+      --lcd: #0c141a;
+      --lcd-alt: #101a22;
+      --lcd-grid: rgba(52, 211, 153, 0.06);
+      --ink: #34d399;
+      --ink-mid: #10b981;
+      --ink-soft: #1b3239;
+      --ghost: rgba(52, 211, 153, 0.12);
+      --bevel: #6ee7b7;
+      --apple: #ef4444;
+      --apple-leaf: #4ade80;
+      --bonus: #fbbf24;
+      --danger: #fb7185;
+      --hud-bg: #111b23;
+      --hud-line: rgba(148, 163, 184, 0.2);
+
+      --sheet-bg: rgba(9, 15, 20, 0.94);
+      --sheet-card: rgba(15, 24, 31, 0.98);
+      --sheet-ink: #eef6fa;
+      --sheet-muted: #93a8b8;
+      --sheet-line: rgba(52, 211, 153, 0.28);
+      --cta-bg: #34d399;
+      --cta-ink: #07130f;
+      --cta-hover: #6ee7b7;
+
+      --dpad-bg: #16212b;
+      --dpad-edge: #2e4152;
+      --dpad-ink: #e2eef4;
+      --dpad-on: #34d399;
+      --dpad-on-ink: #07130f;
+      --flash-crash: rgba(251, 113, 133, 0.5);
+      --flash-clear: rgba(52, 211, 153, 0.36);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, var(--page-a), var(--page-b));
+      color: var(--ui-text);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (max-height: 500px) {
+      html, body { overflow-y: auto; }
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    }
+
+    .handset {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 760px);
+      height: min(100%, 920px);
+      background: linear-gradient(180deg, var(--shell-hi) 0%, transparent 18%), var(--shell);
+      border: 1.5px solid var(--shell-edge);
+      border-radius: 22px;
+      padding: clamp(8px, 1.8vw, 14px);
+      box-shadow: var(--shell-shadow);
+      gap: 8px;
+      transition: background 180ms var(--ease);
+    }
+
+    @media (max-width: 520px) {
+      .handset {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+        padding: 8px;
+        gap: 8px;
+      }
+    }
+
+    /* Top utility strip */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ui-text);
+      white-space: nowrap;
+    }
+
+    .offline-pill {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .offline-pill.show { display: inline-flex; align-items: center; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--btn-line);
+      background: var(--btn);
+      color: var(--ui-text);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 120ms var(--ease), transform 90ms var(--ease);
+    }
+
+    .tbtn:hover { background: var(--btn-hover); }
+    .tbtn:active { background: var(--btn-down); transform: scale(0.96); }
+    .tbtn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tbtn.install-btn { background: var(--lcd); color: var(--ink); border-color: var(--ink); }
+    html[data-theme="neon"] .tbtn.install-btn { background: #34d399; color: #07130f; border-color: #34d399; }
+
+    @media (max-width: 440px) {
+      .tbtn { height: 36px; min-width: 36px; padding: 0 7px; }
+      .tbtn .lbl-hide-xs { display: none; }
+    }
+
+    /* Recessed LCD screen */
+    .bezel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 220px;
+      background: var(--bezel);
+      border: 2px solid var(--bezel-edge);
+      border-radius: 12px;
+      padding: clamp(5px, 1vw, 8px);
+      overflow: hidden;
+    }
+
+    .bezel.shake {
+      animation: shake 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-6px, 2px, 0); }
+      40% { transform: translate3d(6px, -3px, 0); }
+      60% { transform: translate3d(-4px, -2px, 0); }
+      80% { transform: translate3d(4px, 3px, 0); }
+    }
+
+    .lcd {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--lcd);
+      border-radius: 7px;
+      overflow: hidden;
+      color: var(--ink);
+    }
+
+    .lcd::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(155deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 35%);
+      z-index: 4;
+    }
+
+    /* Simple, unmistakable LCD HUD */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--hud-bg);
+      border-bottom: 1.5px solid var(--hud-line);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    .hud-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-k {
+      font-size: 0.7em;
+      opacity: 0.72;
+      font-family: var(--font-ui);
+    }
+
+    .goal-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 10px;
+      min-height: 22px;
+      background: var(--lcd-alt);
+      border-bottom: 1px dashed var(--hud-line);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.7rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .track {
+      width: clamp(56px, 16vw, 110px);
+      height: 8px;
+      border: 1.5px solid var(--ink);
+      padding: 1px;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 150ms var(--ease);
+    }
+
+    .bonus-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: var(--bonus);
+      white-space: nowrap;
+    }
+
+    .bonus-bar.show { display: flex; }
+    .bonus-bar .track { border-color: var(--bonus); }
+    .bonus-bar .fill { background: var(--bonus); transition: none; }
+    .bonus-bar.urgent { animation: blink 240ms steps(2, start) infinite; }
+
+    @keyframes blink { to { opacity: 0.3; } }
+
+    .mode-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      opacity: 0.78;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 400px) {
+      .bonus-bar.show ~ .mode-pill { display: none; }
+    }
+
+    /* Live canvas stage */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      background: var(--lcd);
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    canvas#board {
+      display: block;
+      touch-action: none;
+    }
+
+    .flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+    }
+    .flash.crash { background: var(--flash-crash); animation: flashOut 300ms ease-out forwards; }
+    .flash.clear { background: var(--flash-clear); animation: flashOut 380ms ease-out forwards; }
+    @keyframes flashOut { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+
+    /* Minimal floating TITLE overlay — lets the live animated snake shine! */
+    .title-float {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(12px, 3vw, 24px);
+      background: linear-gradient(180deg, transparent 22%, var(--sheet-bg) 78%);
+      z-index: 10;
+      text-align: center;
+      gap: 10px;
+    }
+    .title-float.show { display: flex; }
+
+    .title-logo {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 6.5vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: var(--sheet-ink);
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .title-sub {
+      margin: 0;
+      font-size: clamp(0.84rem, 2.4vw, 0.98rem);
+      font-weight: 700;
+      color: var(--sheet-muted);
+    }
+
+    .title-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(100%, 380px);
+      margin-top: 2px;
+    }
+
+    /* Full screen modal overlays (Levels / Pause / Clear / Over / iOS Guide) */
+    .sheet {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 2vw, 16px);
+      background: var(--sheet-bg);
+      z-index: 12;
+    }
+    .sheet.show { display: flex; }
+
+    .card {
+      width: min(100%, 460px);
+      max-height: 100%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: clamp(14px, 2.5vw, 20px);
+      background: var(--sheet-card);
+      border: 2px solid var(--sheet-line);
+      border-radius: 10px;
+      color: var(--sheet-ink);
+      text-align: center;
+    }
+
+    .card.wide { width: min(100%, 560px); }
+
+    .card-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 3.8vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--sheet-muted);
+      line-height: 1.4;
+    }
+
+    .cta {
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 2px solid var(--cta-bg);
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 1 1 120px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 120ms var(--ease), transform 90ms var(--ease);
+    }
+
+    .cta:hover { background: var(--cta-hover); }
+    .cta:active { transform: scale(0.97); }
+    .cta.sec {
+      background: transparent;
+      color: var(--sheet-ink);
+      border-color: var(--sheet-line);
+    }
+    .cta.sec:hover { background: rgba(15, 56, 15, 0.1); }
+    html[data-theme="neon"] .cta.sec:hover { background: rgba(148, 163, 184, 0.12); }
+
+    .row-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Speed segmented control */
+    .speed-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .spd-btn {
+      min-height: 36px;
+      border-radius: 6px;
+      border: 1.5px solid var(--sheet-line);
+      background: transparent;
+      color: var(--sheet-ink);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .spd-btn.active {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    /* 12-Level Mini-Maze Selector Grid */
+    .lvl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      direction: ltr;
+    }
+
+    @media (max-width: 440px) {
+      .lvl-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .lvl-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px 5px;
+      border-radius: 7px;
+      border: 1.5px solid var(--sheet-line);
+      background: transparent;
+      color: var(--sheet-ink);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: transform 90ms var(--ease), background 120ms var(--ease);
+    }
+
+    .lvl-card:hover:not(:disabled) { background: rgba(15, 56, 15, 0.1); }
+    .lvl-card:active:not(:disabled) { transform: scale(0.96); }
+    .lvl-card.current {
+      border-color: var(--cta-bg);
+      box-shadow: inset 0 0 0 1px var(--cta-bg);
+    }
+    .lvl-card:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .mini-maze {
+      width: 100%;
+      aspect-ratio: 20 / 14;
+      display: block;
+      border-radius: 3px;
+      background: var(--lcd);
+      border: 1px solid var(--sheet-line);
+    }
+
+    .lvl-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .lvl-stars {
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+      min-height: 11px;
+      line-height: 1;
+    }
+
+    .lvl-tag {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    .lock-mark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -85%);
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+    .lock-mark svg { width: 11px; height: 11px; }
+
+    /* Stats strip on modals */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 6px;
+      border-top: 1.5px dashed var(--sheet-line);
+      border-bottom: 1.5px dashed var(--sheet-line);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .st { display: flex; flex-direction: column; gap: 2px; }
+    .st-k { font-family: var(--font-ui); font-size: 0.68rem; font-weight: 700; color: var(--sheet-muted); }
+    .st-v { font-size: 1.15rem; font-weight: 900; }
+
+    .big-stars {
+      font-size: 1.65rem;
+      letter-spacing: 6px;
+      line-height: 1;
+    }
+
+    .record-tag {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--bonus);
+    }
+
+    /* Bottom ergonomic Nokia keypad / D-pad (always shown on mobile, compact on desktop!) */
+    .deck {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 4px 0;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, clamp(50px, 14vw, 60px));
+      grid-template-rows: repeat(3, clamp(42px, 11vw, 50px));
+      gap: 5px;
+      touch-action: none;
+    }
+
+    .pad-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--dpad-edge);
+      border-radius: 11px;
+      background: var(--dpad-bg);
+      color: var(--dpad-ink);
+      cursor: pointer;
+      padding: 0;
+      touch-action: none;
+      transition: background 70ms ease, transform 70ms ease;
+    }
+
+    .pad-btn svg { width: 22px; height: 22px; pointer-events: none; }
+    .pad-btn.down, .pad-btn:active {
+      background: var(--dpad-on);
+      color: var(--dpad-on-ink);
+      border-color: var(--dpad-on);
+      transform: scale(0.94);
+    }
+
+    .pad-up { grid-column: 2; grid-row: 1; }
+    .pad-left { grid-column: 1; grid-row: 2; }
+    .pad-mid {
+      grid-column: 2; grid-row: 2;
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+    .pad-right { grid-column: 3; grid-row: 2; }
+    .pad-down { grid-column: 2; grid-row: 3; }
+
+    .deck-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .deck-hint {
+      font-size: 0.72rem;
+      color: var(--ui-muted);
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .deck-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .dbtn {
+      height: 44px;
+      min-width: 68px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--btn-line);
+      background: var(--btn);
+      color: var(--ui-text);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dbtn:active { background: var(--btn-down); transform: scale(0.96); }
+
+    @media (min-width: 821px) and (hover: hover) {
+      .deck { display: none; }
+      .deck.force-show { display: flex; }
+      .desktop-foot { display: flex; }
+    }
+
+    .desktop-foot {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--ui-muted);
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .foot-link {
+      background: none;
+      border: none;
+      color: var(--ui-text);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    @media (max-width: 380px) {
+      .deck-hint { display: none; }
+      .dbtn { height: 42px; min-width: 58px; padding: 0 9px; font-size: 0.72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bezel.shake { animation: none; }
+      .flash { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="handset" aria-label="Snake II">
+      <!-- Top Controls -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">SNAKE II</span>
+          <span class="offline-pill" id="offlineBadge">آف لائن</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="tbtn install-btn" id="btnInstall" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            <span id="lblInstall">انسٹال</span>
+          </button>
+
+          <button type="button" class="tbtn" id="btnLang" title="Language">EN</button>
+
+          <button type="button" class="tbtn" id="btnTheme" title="Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+            <span class="lbl-hide-xs" id="lblTheme">LCD</span>
+          </button>
+
+          <button type="button" class="tbtn" id="btnSound" title="Sound" aria-pressed="false">
+            <svg id="icoSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M19 5a10 10 0 010 14"/></svg>
+            <svg id="icoSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <button type="button" class="tbtn" id="btnPadToggle" title="D-Pad" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></svg>
+          </button>
+
+          <button type="button" class="tbtn" id="btnPause" title="Pause">
+            <svg id="icoPause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg id="icoPlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Recessed Nokia LCD -->
+      <section class="bezel" id="bezel">
+        <div class="lcd">
+          <div class="hud">
+            <div class="hud-side">
+              <span class="hud-badge"><span class="hud-k" id="hudLvlLabel">لیول</span> <span id="hudLvl">1/12</span></span>
+              <span class="hud-badge"><span class="hud-k" id="hudScoreLabel">اسکور</span> <span id="hudScore">0</span></span>
+            </div>
+            <div class="hud-side">
+              <span class="hud-badge"><span class="hud-k" id="hudBestLabel">بہترین</span> <span id="hudBest">0</span></span>
+            </div>
+          </div>
+
+          <div class="goal-strip">
+            <div class="bar-group">
+              <span id="goalIcon" aria-hidden="true">●</span>
+              <span id="goalText">0/5</span>
+              <div class="track"><div class="fill" id="goalFill"></div></div>
+            </div>
+
+            <div class="bonus-bar" id="bonusBar">
+              <span id="bonusText">+80</span>
+              <div class="track"><div class="fill" id="bonusFill"></div></div>
+            </div>
+
+            <span class="mode-pill" id="modePill">WRAP</span>
+          </div>
+
+          <div class="stage" id="stage">
+            <canvas id="board"></canvas>
+            <div class="flash" id="flash"></div>
+
+            <!-- Live Animated Title Overlay -->
+            <div class="title-float show" id="ovTitle">
+              <h1 class="title-logo">SNAKE II</h1>
+              <p class="title-sub" id="titleSub">سیب کھائیں اور اگلے مشکل لیول میں جائیں</p>
+              <div class="title-btns">
+                <button type="button" class="cta" id="btnPlayMain">▶ کھیلو</button>
+                <button type="button" class="cta sec" id="btnOpenLevels">لیول (1/12)</button>
+              </div>
+            </div>
+
+            <!-- Visual 12-Level Selector -->
+            <div class="sheet" id="ovLevels" role="dialog" aria-modal="true">
+              <div class="card wide">
+                <h2 class="card-title" id="levelsTitle">لیول منتخب کریں</h2>
+                <div class="speed-row" id="speedRow">
+                  <button type="button" class="spd-btn" data-spd="slow">آسان</button>
+                  <button type="button" class="spd-btn active" data-spd="normal">نارمل</button>
+                  <button type="button" class="spd-btn" data-spd="fast">تیز</button>
+                </div>
+                <div class="lvl-grid" id="lvlGrid"></div>
+                <div class="row-btns">
+                  <button type="button" class="cta sec" id="btnLevelsBack">واپس</button>
+                  <button type="button" class="cta sec" id="btnSaveHtml">فائل محفوظ کریں</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div class="sheet" id="ovPause" role="dialog" aria-modal="true">
+              <div class="card">
+                <h2 class="card-title" id="pauseTitle">روک دیا گیا</h2>
+                <p class="card-sub" id="pauseSub">لیول 1</p>
+                <div class="stats">
+                  <div class="st"><span class="st-k" id="pkScore">اسکور</span><span class="st-v" id="pvScore">0</span></div>
+                  <div class="st"><span class="st-k" id="pkGoal">سیب</span><span class="st-v" id="pvGoal">0/5</span></div>
+                  <div class="st"><span class="st-k" id="pkBest">بہترین</span><span class="st-v" id="pvBest">0</span></div>
+                </div>
+                <div class="row-btns">
+                  <button type="button" class="cta" id="btnResume">جاری رکھیں</button>
+                  <button type="button" class="cta sec" id="btnPauseRestart">دوبارہ</button>
+                </div>
+                <div class="row-btns">
+                  <button type="button" class="cta sec" id="btnPauseLevels">لیول</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Level Clear Overlay -->
+            <div class="sheet" id="ovClear" role="dialog" aria-modal="true">
+              <div class="card">
+                <h2 class="card-title" id="clearTitle">لیول مکمل!</h2>
+                <div class="big-stars" id="clearStars">★★★</div>
+                <p class="card-sub" id="clearNext">اگلا: لیول 2</p>
+                <div class="stats">
+                  <div class="st"><span class="st-k" id="ckScore">اسکور</span><span class="st-v" id="cvScore">0</span></div>
+                  <div class="st"><span class="st-k" id="ckBonus">بونس</span><span class="st-v" id="cvBonus">+50</span></div>
+                  <div class="st"><span class="st-k" id="ckBest">بہترین</span><span class="st-v" id="cvBest">0</span></div>
+                </div>
+                <div class="row-btns">
+                  <button type="button" class="cta" id="btnNext">اگلا لیول</button>
+                  <button type="button" class="cta sec" id="btnReplay">دوبارہ کھیلو</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game Over / Champion Overlay -->
+            <div class="sheet" id="ovOver" role="dialog" aria-modal="true">
+              <div class="card">
+                <h2 class="card-title" id="overTitle">گیم ختم!</h2>
+                <p class="card-sub" id="overMsg">دیوار سے ٹکرا گئے</p>
+                <div class="record-tag" id="overRecord" style="display:none;">نیا ریکارڈ!</div>
+                <div class="stats">
+                  <div class="st"><span class="st-k" id="okScore">اسکور</span><span class="st-v" id="ovScore">0</span></div>
+                  <div class="st"><span class="st-k" id="okBest">بہترین</span><span class="st-v" id="ovBest">0</span></div>
+                  <div class="st"><span class="st-k" id="okLvl">لیول</span><span class="st-v" id="ovLvl">1/12</span></div>
+                </div>
+                <div class="row-btns">
+                  <button type="button" class="cta" id="btnTryAgain">پھر کوشش کریں</button>
+                  <button type="button" class="cta sec" id="btnOverLevels">لیول</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- iOS Safari Install Guide -->
+            <div class="sheet" id="ovIos" role="dialog" aria-modal="true">
+              <div class="card">
+                <h2 class="card-title" id="iosTitle">موبائل پر انسٹال کریں</h2>
+                <p class="card-sub" id="iosBody">1. نیچے Share بٹن دبائیں۔<br>2. Add to Home Screen منتخب کریں۔<br>اس کے بعد بغیر انٹرنیٹ آف لائن چلے گا!</p>
+                <div class="row-btns">
+                  <button type="button" class="cta" id="btnIosClose">ٹھیک ہے</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Ergonomic D-Pad -->
+      <div class="deck" id="deck">
+        <div class="dpad" role="group" aria-label="Controls">
+          <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="Up">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6l7 10H5z"/></svg>
+          </button>
+          <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="Left">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 12l10-7v14z"/></svg>
+          </button>
+          <button type="button" class="pad-btn pad-mid" id="padOk" aria-label="OK">OK</button>
+          <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="Right">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 12L8 19V5z"/></svg>
+          </button>
+          <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="Down">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 18L5 8h14z"/></svg>
+          </button>
+        </div>
+
+        <div class="deck-right">
+          <div class="deck-hint" id="deckHint">اسکرین پر انگلی پھیر کر یا بٹن سے موڑیں</div>
+          <div class="deck-btns">
+            <button type="button" class="dbtn" id="btnDeckLevels">لیول</button>
+            <button type="button" class="dbtn" id="btnDeckRestart">دوبارہ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop subtle legend -->
+      <footer class="desktop-foot">
+        <span id="footHint">تیروں / WASD سے چلائیں · P روکیں · R دوبارہ · M آواز</span>
+        <button type="button" class="foot-link" id="btnFootSave">Save Offline HTML</button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =================================================================
+         1. CONSTANTS, I18N (URDU / ENGLISH) & PERSISTENT STORAGE
+         ================================================================= */
+      const COLS = 20;
+      const ROWS = 14;
+      const FOOD_PTS = 10;
+      const BONUS_EVERY = 3;
+      const KEY = {
+        high: 'sn2_high_v2',
+        unlocked: 'sn2_unlocked_v2',
+        stars: 'sn2_stars_v2',
+        theme: 'sn2_theme_v2',
+        speed: 'sn2_speed_v2',
+        mute: 'sn2_mute_v2',
+        lang: 'sn2_lang_v2',
+      };
+
+      const SPEEDS = {
+        slow:   0.80,
+        normal: 1.00,
+        fast:   1.28,
+      };
+
+      const DIRS = {
+        up:    { x: 0,  y: -1, opp: 'down' },
+        down:  { x: 0,  y:  1, opp: 'up' },
+        left:  { x: -1, y:  0, opp: 'right' },
+        right: { x: 1,  y:  0, opp: 'left' },
+      };
+
+      const I18N = {
+        ur: {
+          dir: 'rtl',
+          offline: 'آف لائن',
+          install: 'انسٹال',
+          level: 'لیول',
+          score: 'اسکور',
+          best: 'بہترین',
+          apples: 'سیب',
+          bonus: 'بونس',
+          play: '▶ کھیلو',
+          levels: 'لیول',
+          levelsTitle: 'لیول منتخب کریں',
+          titleSub: 'سیب کھائیں اور اگلے مشکل لیول میں جائیں',
+          back: 'واپس',
+          saveHtml: 'آف لائن محفوظ کریں',
+          slow: 'آسان',
+          normal: 'نارمل',
+          fast: 'تیز',
+          easy: 'آسان',
+          med: 'درمیانہ',
+          hard: 'مشکل',
+          expert: 'بہت مشکل',
+          paused: 'روک دیا گیا',
+          resume: 'جاری رکھیں',
+          restart: 'دوبارہ',
+          cleared: 'لیول مکمل!',
+          allClear: 'تمام 12 لیول جیت لیے!',
+          next: 'اگلا لیول',
+          nextLbl: 'اگلا',
+          replay: 'دوبارہ کھیلو',
+          gameOver: 'گیم ختم!',
+          tryAgain: 'پھر کوشش کریں',
+          newBest: 'نیا بہترین ریکارڈ!',
+          hitWall: 'دیوار سے ٹکرا گئے',
+          hitSelf: 'اپنی دم سے ٹکرا گئے',
+          hitEdge: 'کنارے سے ٹکرا گئے',
+          deckHint: 'اسکرین پر انگلی پھیر کر یا بٹن سے موڑیں',
+          footHint: 'تیروں / WASD سے چلائیں · P روکیں · R دوبارہ · M آواز',
+          iosTitle: 'موبائل پر انسٹال کریں',
+          iosBody: '1. نیچے Share بٹن دبائیں۔<br>2. Add to Home Screen منتخب کریں۔<br>اس کے بعد بغیر انٹرنیٹ آف لائن چلے گا!',
+          ok: 'ٹھیک ہے',
+          ready: 'تیار!',
+          wrap: 'WRAP',
+          walled: 'WALL',
+          langBtn: 'EN',
+        },
+        en: {
+          dir: 'ltr',
+          offline: 'Offline',
+          install: 'Install',
+          level: 'LVL',
+          score: 'SCORE',
+          best: 'BEST',
+          apples: 'APPLES',
+          bonus: 'BONUS',
+          play: '▶ PLAY',
+          levels: 'LEVELS',
+          levelsTitle: 'Select Level',
+          titleSub: 'Eat apples to clear each maze and unlock harder levels',
+          back: 'Back',
+          saveHtml: 'Save Offline HTML',
+          slow: 'Easy',
+          normal: 'Normal',
+          fast: 'Fast',
+          easy: 'Easy',
+          med: 'Medium',
+          hard: 'Hard',
+          expert: 'Expert',
+          paused: 'PAUSED',
+          resume: 'Resume',
+          restart: 'Restart',
+          cleared: 'LEVEL CLEAR!',
+          allClear: 'ALL 12 LEVELS CLEARED!',
+          next: 'Next Level',
+          nextLbl: 'Next',
+          replay: 'Replay',
+          gameOver: 'GAME OVER',
+          tryAgain: 'Try Again',
+          newBest: 'NEW HIGH SCORE!',
+          hitWall: 'Crashed into a wall',
+          hitSelf: 'Bit your own tail',
+          hitEdge: 'Hit the border',
+          deckHint: 'Swipe anywhere on the screen or tap the D-pad',
+          footHint: 'Arrows / WASD Move · P Pause · R Restart · M Sound',
+          iosTitle: 'Install on Mobile',
+          iosBody: '1. Tap the Share button in Safari.<br>2. Tap Add to Home Screen.<br>Plays completely offline anytime!',
+          ok: 'Got it',
+          ready: 'READY!',
+          wrap: 'WRAP',
+          walled: 'WALL',
+          langBtn: 'اردو',
+        },
+      };
+
+      const store = {
+        get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
+        set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} },
+      };
+
+      /* =================================================================
+         2. 12 PROGRESSIVE CLASSIC NOKIA LEVELS (20 x 14 chunky grid)
+         ================================================================= */
+      function buildWalls(fn) {
+        const set = new Set();
+        const add = (x, y) => { if (x >= 0 && x < COLS && y >= 0 && y < ROWS) set.add(`${x},${y}`); };
+        const h = (y, x1, x2) => { for (let x = x1; x <= x2; x++) add(x, y); };
+        const v = (x, y1, y2) => { for (let y = y1; y <= y2; y++) add(x, y); };
+        const box = (gaps = {}) => {
+          for (let x = 0; x < COLS; x++) {
+            if (!gaps.t || !gaps.t(x)) add(x, 0);
+            if (!gaps.b || !gaps.b(x)) add(x, ROWS - 1);
+          }
+          for (let y = 0; y < ROWS; y++) {
+            if (!gaps.l || !gaps.l(y)) add(0, y);
+            if (!gaps.r || !gaps.r(y)) add(COLS - 1, y);
+          }
+        };
+        fn({ add, h, v, box });
+        return Array.from(set, (s) => { const [x, y] = s.split(',').map(Number); return { x, y }; });
+      }
+
+      const LEVELS = [
+        { id: 1,  tier: 'easy',   name: 'Open Field',   wrap: true,  tick: 170, goal: 5,  bonus: 50,  spawn: { x: 5, y: 7, dir: 'right', len: 4 }, walls: buildWalls(() => {}) },
+        { id: 2,  tier: 'easy',   name: 'Closed Box',   wrap: false, tick: 158, goal: 6,  bonus: 60,  spawn: { x: 5, y: 7, dir: 'right', len: 4 }, walls: buildWalls(({ box }) => { box(); }) },
+        { id: 3,  tier: 'easy',   name: 'Tunnel',       wrap: true,  tick: 148, goal: 6,  bonus: 75,  spawn: { x: 5, y: 7, dir: 'right', len: 4 }, walls: buildWalls(({ box, h }) => {
+          box({ t: (x) => x >= 8 && x <= 11, b: (x) => x >= 8 && x <= 11, l: (y) => y >= 5 && y <= 8, r: (y) => y >= 5 && y <= 8 });
+          h(3, 5, 14); h(10, 5, 14);
+        }) },
+        { id: 4,  tier: 'med',    name: 'Rail Yard',    wrap: true,  tick: 138, goal: 7,  bonus: 90,  spawn: { x: 5, y: 6, dir: 'right', len: 4 }, walls: buildWalls(({ h }) => {
+          h(2, 2, 17); h(9, 2, 17); h(12, 5, 14);
+        }) },
+        { id: 5,  tier: 'med',    name: 'Four Rooms',   wrap: false, tick: 132, goal: 8,  bonus: 100, spawn: { x: 5, y: 5, dir: 'right', len: 4 }, walls: buildWalls(({ box, h, v }) => {
+          box();
+          v(9, 1, 4); v(10, 1, 4); v(9, 9, 12); v(10, 9, 12);
+          h(6, 1, 6); h(7, 1, 6); h(6, 13, 18); h(7, 13, 18);
+        }) },
+        { id: 6,  tier: 'med',    name: 'Twin Pillars', wrap: true,  tick: 124, goal: 8,  bonus: 120, spawn: { x: 5, y: 7, dir: 'right', len: 4 }, walls: buildWalls(({ h, v }) => {
+          h(2, 2, 5); v(2, 2, 4);
+          h(2, 14, 17); v(17, 2, 4);
+          h(11, 2, 5); v(2, 9, 11);
+          h(11, 14, 17); v(17, 9, 11);
+          v(9, 1, 4); v(10, 1, 4);
+          v(9, 9, 12); v(10, 9, 12);
+        }) },
+        { id: 7,  tier: 'hard',   name: 'Apartments',   wrap: true,  tick: 116, goal: 9,  bonus: 140, spawn: { x: 5, y: 2, dir: 'right', len: 4 }, walls: buildWalls(({ box, h, v }) => {
+          box({ t: (x) => x >= 8 && x <= 11, b: (x) => x >= 8 && x <= 11, l: (y) => y >= 5 && y <= 8, r: (y) => y >= 5 && y <= 8 });
+          v(6, 3, 5); v(6, 9, 11);
+          v(13, 3, 5); v(13, 9, 11);
+          h(7, 3, 5); h(7, 8, 11); h(7, 14, 16);
+        }) },
+        { id: 8,  tier: 'hard',   name: 'Zig-Zag',      wrap: false, tick: 110, goal: 9,  bonus: 160, spawn: { x: 5, y: 11, dir: 'right', len: 4 }, walls: buildWalls(({ box, v }) => {
+          box();
+          v(5, 3, 10);
+          v(9, 1, 9);
+          v(14, 3, 10);
+        }) },
+        { id: 9,  tier: 'hard',   name: 'Spiral',       wrap: false, tick: 104, goal: 10, bonus: 180, spawn: { x: 5, y: 1, dir: 'right', len: 4 }, walls: buildWalls(({ box, h, v }) => {
+          box();
+          h(3, 3, 16);
+          v(16, 3, 10);
+          h(10, 3, 13);
+          v(3, 5, 10);
+          h(5, 5, 13);
+          h(8, 7, 13);
+        }) },
+        { id: 10, tier: 'hard',   name: 'Double Gate',  wrap: true,  tick: 98,  goal: 10, bonus: 200, spawn: { x: 5, y: 2, dir: 'right', len: 4 }, walls: buildWalls(({ box, h, v }) => {
+          box({ t: (x) => x >= 8 && x <= 11, b: (x) => x >= 8 && x <= 11, l: (y) => y >= 5 && y <= 8, r: (y) => y >= 5 && y <= 8 });
+          // Inner ring with opposite gates
+          h(4, 4, 8); h(4, 11, 15);
+          h(9, 4, 8); h(9, 11, 15);
+          v(4, 4, 5); v(4, 8, 9);
+          v(15, 4, 5); v(15, 8, 9);
+          h(6, 7, 12);
+        }) },
+        { id: 11, tier: 'expert', name: 'Citadel',      wrap: false, tick: 90,  goal: 11, bonus: 240, spawn: { x: 5, y: 2, dir: 'right', len: 4 }, walls: buildWalls(({ box, h, v }) => {
+          box();
+          // Central fortress room
+          h(4, 6, 8); h(4, 11, 13);
+          h(9, 6, 8); h(9, 11, 13);
+          v(6, 4, 5); v(6, 8, 9);
+          v(13, 4, 5); v(13, 8, 9);
+          // Corner turrets
+          v(3, 3, 5); v(3, 8, 10);
+          v(16, 3, 5); v(16, 8, 10);
+          h(6, 9, 10); h(7, 9, 10);
+        }) },
+        { id: 12, tier: 'expert', name: 'Master Maze',  wrap: true,  tick: 82,  goal: 12, bonus: 300, spawn: { x: 5, y: 2, dir: 'right', len: 4 }, walls: buildWalls(({ box, h, v }) => {
+          box({ t: (x) => x >= 8 && x <= 11, b: (x) => x >= 8 && x <= 11, l: (y) => y >= 5 && y <= 8, r: (y) => y >= 5 && y <= 8 });
+          // Tight layered offset baffles
+          h(3, 3, 7); h(3, 12, 16);
+          h(10, 3, 7); h(10, 12, 16);
+          v(3, 5, 8); v(16, 5, 8);
+          v(7, 5, 6); v(12, 7, 8);
+          h(6, 9, 10); h(7, 9, 10);
+        }) },
+      ];
+
+      LEVELS.forEach((lvl) => {
+        lvl.wallSet = new Set(lvl.walls.map((w) => `${w.x},${w.y}`));
+      });
+
+      /* =================================================================
+         3. RETRO WEB AUDIO SYNTH + MOBILE HAPTICS
+         ================================================================= */
+      const SFX = (() => {
+        let ctx = null;
+        let muted = store.get(KEY.mute, '0') === '1';
+
+        function ensure() {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function tone(f, t0, dur, type = 'square', vol = 0.055, fEnd = null) {
+          if (muted) return;
+          const a = ensure();
+          if (!a) return;
+          const now = a.currentTime + t0;
+          const o = a.createOscillator();
+          const g = a.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f, now);
+          if (fEnd !== null) o.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), now + dur);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.007);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          o.connect(g); g.connect(a.destination);
+          o.start(now); o.stop(now + dur + 0.01);
+        }
+
+        function vibe(pattern) {
+          try { if (navigator.vibrate) navigator.vibrate(pattern); } catch {}
+        }
+
+        return {
+          unlock: ensure,
+          vibe,
+          isMuted: () => muted,
+          toggle() {
+            muted = !muted;
+            store.set(KEY.mute, muted ? '1' : '0');
+            if (!muted) tone(680, 0, 0.045, 'square', 0.045);
+            return muted;
+          },
+          click: () => { tone(520, 0, 0.025, 'triangle', 0.032, 390); vibe(8); },
+          turn:  () => { tone(380, 0, 0.014, 'triangle', 0.016, 300); vibe(6); },
+          eat:   () => { tone(587, 0, 0.04, 'square', 0.055); tone(880, 0.04, 0.06, 'square', 0.055); vibe(16); },
+          bonusSpawn: () => { tone(880, 0, 0.05, 'triangle', 0.05); tone(1174, 0.055, 0.05, 'triangle', 0.05); tone(1568, 0.11, 0.07, 'triangle', 0.05); },
+          bonusEat: () => { [523, 659, 784, 1046].forEach((n, i) => tone(n, i * 0.05, 0.085, 'square', 0.055)); vibe([14, 20, 22]); },
+          bonusMiss: () => tone(320, 0, 0.07, 'triangle', 0.03, 210),
+          clear: () => { [523, 659, 784, 659, 784, 1046].forEach((n, i) => tone(n, [0, .08, .16, .25, .34, .44][i], i === 5 ? .22 : .07, 'square', 0.06)); vibe([25, 30, 45]); },
+          win:   () => { [523, 659, 784, 1046, 988, 1046, 1318].forEach((n, i) => tone(n, [0, .09, .18, .28, .42, .52, .64][i], i === 6 ? .34 : .09, 'square', 0.065)); vibe([30, 30, 30, 30, 60]); },
+          crash: () => { tone(190, 0, 0.16, 'sawtooth', 0.07, 72); tone(120, 0.12, 0.25, 'square', 0.065, 48); vibe([50, 30, 70]); },
+        };
+      })();
+
+      /* =================================================================
+         4. DOM & STATE
+         ================================================================= */
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        html: document.documentElement,
+        metaTheme: $('metaThemeColor'),
+        offlineBadge: $('offlineBadge'),
+        btnInstall: $('btnInstall'), lblInstall: $('lblInstall'),
+        btnLang: $('btnLang'),
+        btnTheme: $('btnTheme'), lblTheme: $('lblTheme'),
+        btnSound: $('btnSound'), icoSoundOn: $('icoSoundOn'), icoSoundOff: $('icoSoundOff'),
+        btnPadToggle: $('btnPadToggle'),
+        btnPause: $('btnPause'), icoPause: $('icoPause'), icoPlay: $('icoPlay'),
+        bezel: $('bezel'), stage: $('stage'), board: $('board'), flash: $('flash'),
+        hudLvlLabel: $('hudLvlLabel'), hudLvl: $('hudLvl'),
+        hudScoreLabel: $('hudScoreLabel'), hudScore: $('hudScore'),
+        hudBestLabel: $('hudBestLabel'), hudBest: $('hudBest'),
+        goalText: $('goalText'), goalFill: $('goalFill'),
+        bonusBar: $('bonusBar'), bonusText: $('bonusText'), bonusFill: $('bonusFill'),
+        modePill: $('modePill'),
+        ovTitle: $('ovTitle'), titleSub: $('titleSub'), btnPlayMain: $('btnPlayMain'), btnOpenLevels: $('btnOpenLevels'),
+        ovLevels: $('ovLevels'), levelsTitle: $('levelsTitle'), speedRow: $('speedRow'), lvlGrid: $('lvlGrid'), btnLevelsBack: $('btnLevelsBack'), btnSaveHtml: $('btnSaveHtml'),
+        ovPause: $('ovPause'), pauseTitle: $('pauseTitle'), pauseSub: $('pauseSub'), pkScore: $('pkScore'), pvScore: $('pvScore'), pkGoal: $('pkGoal'), pvGoal: $('pvGoal'), pkBest: $('pkBest'), pvBest: $('pvBest'), btnResume: $('btnResume'), btnPauseRestart: $('btnPauseRestart'), btnPauseLevels: $('btnPauseLevels'),
+        ovClear: $('ovClear'), clearTitle: $('clearTitle'), clearStars: $('clearStars'), clearNext: $('clearNext'), ckScore: $('ckScore'), cvScore: $('cvScore'), ckBonus: $('ckBonus'), cvBonus: $('cvBonus'), ckBest: $('ckBest'), cvBest: $('cvBest'), btnNext: $('btnNext'), btnReplay: $('btnReplay'),
+        ovOver: $('ovOver'), overTitle: $('overTitle'), overMsg: $('overMsg'), overRecord: $('overRecord'), okScore: $('okScore'), ovScore: $('ovScore'), okBest: $('okBest'), ovBest: $('ovBest'), okLvl: $('okLvl'), ovLvl: $('ovLvl'), btnTryAgain: $('btnTryAgain'), btnOverLevels: $('btnOverLevels'),
+        ovIos: $('ovIos'), iosTitle: $('iosTitle'), iosBody: $('iosBody'), btnIosClose: $('btnIosClose'),
+        deck: $('deck'), padOk: $('padOk'), deckHint: $('deckHint'), btnDeckLevels: $('btnDeckLevels'), btnDeckRestart: $('btnDeckRestart'),
+        footHint: $('footHint'), btnFootSave: $('btnFootSave'),
+      };
+
+      const ctx = el.board.getContext('2d');
+
+      const S = {
+        mode: 'TITLE', // TITLE | LEVELS | READY | PLAYING | PAUSED | CLEAR | OVER | WIN | IOS
+        prevMode: 'TITLE',
+        lang: store.get(KEY.lang, 'ur') === 'en' ? 'en' : 'ur',
+        theme: store.get(KEY.theme, 'lcd') === 'neon' ? 'neon' : 'lcd',
+        speed: SPEEDS[store.get(KEY.speed, 'normal')] ? store.get(KEY.speed, 'normal') : 'normal',
+        high: Math.max(0, parseInt(store.get(KEY.high, '0'), 10) || 0),
+        unlocked: Math.max(1, Math.min(LEVELS.length, parseInt(store.get(KEY.unlocked, '1'), 10) || 1)),
+        stars: (() => { try { return JSON.parse(store.get(KEY.stars, '{}')) || {}; } catch { return {}; } })(),
+
+        lvlIdx: 0,
+        score: 0,
+        foodCount: 0,
+        bonusCount: 0,
+        bonusPtsEarned: 0,
+        newRecord: false,
+
+        snake: [],
+        bulges: [], // indices/progress of swallowed food traveling down the snake!
+        dir: 'right',
+        queue: [],
+        food: null,
+        bonus: null, // { x, y, rem, dur }
+        particles: [],
+        popups: [],
+
+        readyTimer: 0,
+        mouthTimer: 0,
+        accum: 0,
+        lastT: 0,
+        time: 0,
+        cs: 20,
+        pal: null,
+        forcePad: false,
+        deferredInstall: null,
+      };
+
+      const tr = (k) => I18N[S.lang][k] || k;
+      const lvl = () => LEVELS[S.lvlIdx];
+
+      function readPal() {
+        const c = getComputedStyle(el.html);
+        const g = (n) => c.getPropertyValue(n).trim();
+        S.pal = {
+          lcd: g('--lcd'), grid: g('--lcd-grid'), ink: g('--ink'), inkMid: g('--ink-mid'),
+          ghost: g('--ghost'), bevel: g('--bevel'), apple: g('--apple'), leaf: g('--apple-leaf'),
+          bonus: g('--bonus'), danger: g('--danger'),
+        };
+      }
+
+      /* =================================================================
+         5. LEVEL & SPAWN HELPERS
+         ================================================================= */
+      function initSnake(level) {
+        const { x, y, dir, len } = level.spawn;
+        const d = DIRS[dir];
+        const body = [];
+        for (let i = 0; i < len; i++) body.push({ x: x - d.x * i, y: y - d.y * i });
+        return body;
+      }
+
+      function freeCells(level, aheadSafe = false) {
+        const occ = new Set(level.wallSet);
+        S.snake.forEach((s) => occ.add(`${s.x},${s.y}`));
+        if (S.food) occ.add(`${S.food.x},${S.food.y}`);
+        if (S.bonus) occ.add(`${S.bonus.x},${S.bonus.y}`);
+        if (aheadSafe && S.snake.length) {
+          const hd = S.snake[0];
+          const v = DIRS[S.dir];
+          for (let i = 1; i <= 2; i++) {
+            let bx = hd.x + v.x * i, by = hd.y + v.y * i;
+            if (level.wrap) { bx = (bx + COLS) % COLS; by = (by + ROWS) % ROWS; }
+            occ.add(`${bx},${by}`);
+          }
+        }
+        const out = [];
+        for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!occ.has(`${x},${y}`)) out.push({ x, y });
+        return out;
+      }
+
+      function spawnFood(safe = false) {
+        const l = lvl();
+        let f = freeCells(l, safe);
+        if (!f.length) f = freeCells(l, false);
+        return f.length ? f[Math.floor(Math.random() * f.length)] : null;
+      }
+
+      function spawnBonus() {
+        if (S.bonus) return;
+        const l = lvl();
+        const f = freeCells(l, true);
+        if (!f.length) return;
+        const p = f[Math.floor(Math.random() * f.length)];
+        const dur = Math.max(4400, 7400 - l.id * 230);
+        S.bonus = { x: p.x, y: p.y, rem: dur, dur };
+        SFX.bonusSpawn();
+      }
+
+      function bonusValue() {
+        if (!S.bonus) return 0;
+        const r = Math.max(0, S.bonus.rem / S.bonus.dur);
+        return 50 + Math.round(r * 10) * 5;
+      }
+
+      function tickMs() {
+        const l = lvl();
+        const boost = (S.mode === 'PLAYING') ? S.foodCount * 1.4 : 0;
+        return Math.max(54, (l.tick - boost) / SPEEDS[S.speed]);
+      }
+
+      function burst(gx, gy, count, color) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const sp = 1.6 + Math.random() * 2.8;
+          S.particles.push({ x: gx + 0.5, y: gy + 0.5, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0.35 + Math.random() * 0.18, max: 0.5, size: 0.15 + Math.random() * 0.12, color });
+        }
+      }
+
+      function popup(gx, gy, text, color) {
+        S.popups.push({ x: gx + 0.5, y: gy + 0.25, text, color, life: 0.7, max: 0.7 });
+      }
+
+      function flashScreen(kind) {
+        el.flash.className = 'flash';
+        void el.flash.offsetWidth;
+        el.flash.classList.add(kind);
+      }
+
+      function shakeScreen() {
+        el.bezel.classList.remove('shake');
+        void el.bezel.offsetWidth;
+        el.bezel.classList.add('shake');
+      }
+
+      /* =================================================================
+         6. GAME FLOW (Live Title Demo, Ready Pulse, Clear, Over, Unlock)
+         ================================================================= */
+      function resetBoard(levelIdx, demo = false) {
+        S.lvlIdx = levelIdx;
+        const l = lvl();
+        S.snake = initSnake(l);
+        S.bulges = [];
+        S.dir = l.spawn.dir;
+        S.queue = [];
+        S.foodCount = 0;
+        S.bonusCount = 0;
+        S.bonusPtsEarned = 0;
+        S.bonus = null;
+        S.particles = [];
+        S.popups = [];
+        S.mouthTimer = 0;
+        S.accum = 0;
+        S.food = spawnFood(true);
+        S.readyTimer = demo ? 0 : 0.85;
+      }
+
+      function startLevel(idx, keepScore = false) {
+        SFX.unlock();
+        SFX.click();
+        if (!keepScore) { S.score = 0; S.newRecord = false; }
+        resetBoard(idx, false);
+        S.mode = 'READY';
+        syncViews();
+        syncHud();
+      }
+
+      function addScore(pts) {
+        S.score += pts;
+        if (S.score > S.high) {
+          S.high = S.score;
+          S.newRecord = true;
+          store.set(KEY.high, S.high);
+        }
+      }
+
+      function handleCrash(reasonKey) {
+        S.mode = 'OVER';
+        shakeScreen();
+        flashScreen('crash');
+        SFX.crash();
+        if (S.snake.length) burst(S.snake[0].x, S.snake[0].y, 14, S.theme === 'neon' ? S.pal.danger : S.pal.ink);
+        el.overTitle.textContent = tr('gameOver');
+        el.overMsg.textContent = `${tr(reasonKey)} · ${tr('level')} ${lvl().id}`;
+        el.overRecord.style.display = S.newRecord ? 'block' : 'none';
+        el.ovScore.textContent = String(S.score);
+        el.ovBest.textContent = String(S.high);
+        el.ovLvl.textContent = `${lvl().id}/${LEVELS.length}`;
+        syncViews();
+        syncHud();
+      }
+
+      function handleClear() {
+        const l = lvl();
+        addScore(l.bonus);
+        S.bonus = null;
+        flashScreen('clear');
+
+        // Calculate earned stars (1–3)
+        let earned = 1;
+        if (S.bonusCount > 0 || S.speed !== 'slow') earned = 2;
+        if (S.bonusCount > 0 && S.speed !== 'slow') earned = 3;
+        const prev = S.stars[l.id] || 0;
+        if (earned > prev) {
+          S.stars[l.id] = earned;
+          store.set(KEY.stars, JSON.stringify(S.stars));
+        }
+
+        // Unlock next level permanently
+        if (l.id < LEVELS.length && l.id + 1 > S.unlocked) {
+          S.unlocked = l.id + 1;
+          store.set(KEY.unlocked, S.unlocked);
+        }
+
+        if (S.lvlIdx >= LEVELS.length - 1) {
+          S.mode = 'WIN';
+          SFX.win();
+          el.overTitle.textContent = tr('allClear');
+          el.overMsg.textContent = `★★★ ${l.name}`;
+          el.overRecord.style.display = S.newRecord ? 'block' : 'none';
+          el.ovScore.textContent = String(S.score);
+          el.ovBest.textContent = String(S.high);
+          el.ovLvl.textContent = `${LEVELS.length}/${LEVELS.length}`;
+          syncViews();
+          syncHud();
+          return;
+        }
+
+        S.mode = 'CLEAR';
+        SFX.clear();
+        const nextL = LEVELS[S.lvlIdx + 1];
+        el.clearTitle.textContent = `${tr('level')} ${l.id} — ${tr('cleared')}`;
+        el.clearStars.textContent = '★'.repeat(earned) + '☆'.repeat(3 - earned);
+        el.clearNext.textContent = `${tr('nextLbl')}: ${tr('level')} ${nextL.id} (${nextL.name})`;
+        el.cvScore.textContent = String(S.score);
+        el.cvBonus.textContent = `+${l.bonus + S.bonusPtsEarned}`;
+        el.cvBest.textContent = String(S.high);
+        syncViews();
+        syncHud();
+      }
+
+      /* Smart autopilot snake for the live animated title screen! */
+      function pickDemoDir() {
+        const l = lvl();
+        const hd = S.snake[0];
+        const body = new Set(S.snake.slice(0, -1).map((s) => `${s.x},${s.y}`));
+        const candidates = Object.keys(DIRS).filter((d) => d !== DIRS[S.dir].opp);
+
+        let bestDir = S.dir;
+        let bestScore = -99999;
+
+        for (const d of candidates) {
+          const v = DIRS[d];
+          let nx = hd.x + v.x, ny = hd.y + v.y;
+          if (l.wrap) { nx = (nx + COLS) % COLS; ny = (ny + ROWS) % ROWS; }
+          if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
+          if (l.wallSet.has(`${nx},${ny}`) || body.has(`${nx},${ny}`)) continue;
+
+          // Score by closeness to apple + avoiding dead ends
+          let sc = 0;
+          if (S.food) {
+            let dx = Math.abs(S.food.x - nx), dy = Math.abs(S.food.y - ny);
+            if (l.wrap) { dx = Math.min(dx, COLS - dx); dy = Math.min(dy, ROWS - dy); }
+            sc -= (dx + dy) * 2;
+          }
+          // Prefer cells with more open neighbors
+          let open = 0;
+          for (const nd of Object.values(DIRS)) {
+            let ax = nx + nd.x, ay = ny + nd.y;
+            if (l.wrap) { ax = (ax + COLS) % COLS; ay = (ay + ROWS) % ROWS; }
+            if (ax >= 0 && ax < COLS && ay >= 0 && ay < ROWS && !l.wallSet.has(`${ax},${ay}`) && !body.has(`${ax},${ay}`)) open++;
+          }
+          sc += open * 1.5;
+          if (d === S.dir) sc += 0.25;
+          if (sc > bestScore) { bestScore = sc; bestDir = d; }
+        }
+        return bestDir;
+      }
+
+      function step(isDemo = false) {
+        const l = lvl();
+        if (isDemo) {
+          S.dir = pickDemoDir();
+        } else if (S.queue.length) {
+          const c = S.queue.shift();
+          if (c !== DIRS[S.dir].opp) S.dir = c;
+        }
+
+        const hd = S.snake[0];
+        const v = DIRS[S.dir];
+        let nx = hd.x + v.x, ny = hd.y + v.y;
+
+        if (l.wrap) {
+          if (nx < 0) nx = COLS - 1; else if (nx >= COLS) nx = 0;
+          if (ny < 0) ny = ROWS - 1; else if (ny >= ROWS) ny = 0;
+        } else if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
+          if (isDemo) { resetBoard(0, true); return; }
+          handleCrash('hitEdge');
+          return;
+        }
+
+        if (l.wallSet.has(`${nx},${ny}`)) {
+          if (isDemo) { resetBoard(0, true); return; }
+          handleCrash('hitWall');
+          return;
+        }
+
+        const ateFood = S.food && nx === S.food.x && ny === S.food.y;
+        const ateBonus = !isDemo && S.bonus && nx === S.bonus.x && ny === S.bonus.y;
+
+        const lim = ateFood ? S.snake.length : S.snake.length - 1;
+        for (let i = 0; i < lim; i++) {
+          if (S.snake[i].x === nx && S.snake[i].y === ny) {
+            if (isDemo) { resetBoard(0, true); return; }
+            handleCrash('hitSelf');
+            return;
+          }
+        }
+
+        // Move snake forward & advance traveling swallow bulges
+        S.snake.unshift({ x: nx, y: ny });
+        S.bulges = S.bulges.map((idx) => idx + 1).filter((idx) => idx < S.snake.length - 1);
+
+        if (!ateFood) S.snake.pop();
+        if (isDemo && S.snake.length > 9 && ateFood) S.snake.pop();
+
+        if (ateBonus) {
+          const pts = bonusValue();
+          S.bonus = null;
+          S.bonusCount++;
+          S.bonusPtsEarned += pts;
+          addScore(pts);
+          S.mouthTimer = 0.22;
+          S.bulges.push(0);
+          SFX.bonusEat();
+          burst(nx, ny, 10, S.pal.bonus);
+          popup(nx, ny, `+${pts}`, S.pal.bonus);
+        }
+
+        if (ateFood) {
+          S.bulges.push(0);
+          S.mouthTimer = 0.18;
+          if (isDemo) {
+            burst(nx, ny, 5, S.pal.apple);
+            S.food = spawnFood(false);
+            return;
+          }
+          S.foodCount++;
+          addScore(FOOD_PTS);
+          burst(nx, ny, 6, S.pal.apple);
+          popup(nx, ny, `+${FOOD_PTS}`, S.pal.ink);
+
+          if (S.foodCount >= l.goal) {
+            S.food = null;
+            handleClear();
+            return;
+          }
+          SFX.eat();
+          S.food = spawnFood(false);
+          if (S.foodCount % BONUS_EVERY === 0 && !S.bonus) spawnBonus();
+        }
+
+        if (!isDemo) syncHud();
+      }
+
+      function queueDir(d) {
+        if (!DIRS[d]) return;
+        SFX.unlock();
+        if (S.mode === 'READY') {
+          if (d !== DIRS[S.dir].opp) S.dir = d;
+          S.mode = 'PLAYING';
+          S.readyTimer = 0;
+          syncHud();
+          return;
+        }
+        if (S.mode !== 'PLAYING') return;
+        const last = S.queue.length ? S.queue[S.queue.length - 1] : S.dir;
+        if (d === last || d === DIRS[last].opp) return;
+        if (S.queue.length < 2) {
+          S.queue.push(d);
+          SFX.turn();
+        }
+      }
+
+      /* =================================================================
+         7. CRISP NOKIA CANVAS RENDERER (Bulge, Apple, Portals, Eyes)
+         ================================================================= */
+      function resize() {
+        const r = el.stage.getBoundingClientRect();
+        const cs = Math.max(9, Math.floor(Math.min((r.width - 8) / COLS, (r.height - 8) / ROWS)));
+        const w = cs * COLS, h = cs * ROWS;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        S.cs = cs;
+        el.board.style.width = `${w}px`;
+        el.board.style.height = `${h}px`;
+        el.board.width = Math.round(w * dpr);
+        el.board.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        render();
+      }
+
+      function drawWall(x, y, cs, p, isLcd) {
+        const px = x * cs, py = y * cs;
+        if (isLcd) {
+          ctx.fillStyle = p.ghost;
+          ctx.fillRect(px + 2, py + 2, cs - 1, cs - 1);
+          ctx.fillStyle = p.ink;
+          ctx.fillRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
+          if (cs >= 12) {
+            const i = Math.max(2, Math.floor(cs * 0.16));
+            ctx.fillStyle = p.lcd;
+            ctx.fillRect(px + i, py + i, cs - i * 2, cs - i * 2);
+            ctx.fillStyle = p.ink;
+            const c = Math.max(2, Math.floor(cs * 0.28));
+            ctx.fillRect(px + c, py + c, cs - c * 2, cs - c * 2);
+          }
+        } else {
+          ctx.fillStyle = '#253442';
+          ctx.fillRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
+          ctx.fillStyle = '#3f576c';
+          ctx.fillRect(px + 0.5, py + 0.5, cs - 1, Math.max(2, cs * 0.2));
+          ctx.strokeStyle = '#5c7891';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(px + 1, py + 1, cs - 2, cs - 2);
+        }
+      }
+
+      function drawWrapArrows(level, cs, p) {
+        if (!level.wrap) return;
+        const pulse = 0.45 + 0.35 * Math.sin(S.time * 4.5);
+        ctx.save();
+        ctx.fillStyle = p.inkMid;
+        ctx.globalAlpha = pulse;
+        ctx.font = `800 ${Math.max(9, Math.floor(cs * 0.48))}px ${getComputedStyle(el.html).getPropertyValue('--font-mono')}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Mark open center border gaps clearly with subtle chevrons
+        for (let y = 1; y < ROWS - 1; y += 3) {
+          if (!level.wallSet.has(`0,${y}`) && !level.wallSet.has(`${COLS - 1},${y}`)) {
+            ctx.fillText('‹', cs * 0.3, y * cs + cs / 2);
+            ctx.fillText('›', COLS * cs - cs * 0.3, y * cs + cs / 2);
+          }
+        }
+        for (let x = 2; x < COLS - 2; x += 4) {
+          if (!level.wallSet.has(`${x},0`) && !level.wallSet.has(`${x},${ROWS - 1}`)) {
+            ctx.fillText('ˆ', x * cs + cs / 2, cs * 0.35);
+            ctx.fillText('ˇ', x * cs + cs / 2, ROWS * cs - cs * 0.32);
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawApple(food, cs, p, isLcd) {
+        if (!food) return;
+        const cx = food.x * cs + cs / 2;
+        const cy = food.y * cs + cs / 2 + cs * 0.05;
+        const pulse = S.mode === 'READY' ? 1 + 0.14 * Math.sin(S.time * 9) : 1 + 0.06 * Math.sin(S.time * 6);
+        const r = cs * 0.33 * pulse;
+
+        ctx.save();
+        // Highlight ring during READY so player spots first target instantly!
+        if (S.mode === 'READY') {
+          ctx.strokeStyle = isLcd ? p.ink : p.apple;
+          ctx.lineWidth = 2;
+          ctx.globalAlpha = 0.35 + 0.45 * Math.abs(Math.sin(S.time * 7));
+          ctx.beginPath();
+          ctx.arc(cx, cy, cs * (0.55 + 0.1 * Math.sin(S.time * 7)), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        if (isLcd) {
+          ctx.fillStyle = p.ghost;
+          ctx.beginPath();
+          ctx.arc(cx + 1.5, cy + 1.5, r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.shadowColor = p.apple;
+          ctx.shadowBlur = Math.max(6, cs * 0.35);
+        }
+
+        // Apple body (two plump lobes)
+        ctx.fillStyle = p.apple;
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.28, cy, r * 0.72, 0, Math.PI * 2);
+        ctx.arc(cx + r * 0.28, cy, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stem & tiny leaf
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = p.leaf;
+        ctx.fillRect(cx - 1, cy - r * 1.15, Math.max(2, cs * 0.09), r * 0.48);
+        ctx.beginPath();
+        ctx.ellipse(cx + r * 0.36, cy - r * 0.92, r * 0.34, r * 0.18, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp shine glint
+        ctx.fillStyle = isLcd ? p.lcd : 'rgba(255,255,255,0.65)';
+        ctx.fillRect(cx - r * 0.56, cy - r * 0.38, Math.max(2, cs * 0.11), Math.max(2, cs * 0.11));
+        ctx.restore();
+      }
+
+      function drawBonus(b, cs, p, isLcd) {
+        if (!b) return;
+        const ratio = b.rem / b.dur;
+        if (ratio < 0.38 && Math.floor(S.time * (ratio < 0.2 ? 16 : 9)) % 2 === 0) return;
+
+        const px = b.x * cs, py = b.y * cs;
+        const u = cs / 8;
+        const wiggle = Math.floor(S.time * 8) % 2;
+        const sprite = wiggle ? [
+          '01000010',
+          '00111100',
+          '11111111',
+          '11011011',
+          '01111110',
+          '11111111',
+          '01011010',
+          '00000000',
+        ] : [
+          '00100100',
+          '00111100',
+          '01111110',
+          '11011011',
+          '11111111',
+          '01111110',
+          '10100101',
+          '00000000',
+        ];
+        ctx.save();
+        if (!isLcd) { ctx.shadowColor = p.bonus; ctx.shadowBlur = Math.max(8, cs * 0.42); }
+        ctx.fillStyle = p.bonus;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          if (sprite[r][c] === '1') ctx.fillRect(px + c * u, py + r * u, Math.ceil(u), Math.ceil(u));
+        }
+        ctx.restore();
+      }
+
+      function drawSnake(snake, cs, p, isLcd) {
+        if (!snake.length) return;
+        const gap = Math.max(1, Math.floor(cs * 0.1));
+        const bulgeSet = new Set(S.bulges);
+
+        ctx.save();
+        if (!isLcd) { ctx.shadowColor = 'rgba(52,211,153,0.28)'; ctx.shadowBlur = Math.max(4, cs * 0.22); }
+
+        // Ghost shadow in Classic LCD
+        if (isLcd) {
+          ctx.fillStyle = p.ghost;
+          for (let i = 0; i < snake.length; i++) {
+            const s = snake[i];
+            ctx.fillRect(s.x * cs + gap + 1.5, s.y * cs + gap + 1.5, cs - gap * 2, cs - gap * 2);
+          }
+        }
+
+        // Bridges connecting adjacent non-wrapped segments
+        for (let i = 1; i < snake.length; i++) {
+          const a = snake[i], b = snake[i - 1];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) {
+            ctx.fillStyle = isLcd ? p.ink : (i % 2 === 0 ? '#34d399' : '#22b580');
+            ctx.fillRect(
+              Math.min(a.x, b.x) * cs + gap,
+              Math.min(a.y, b.y) * cs + gap,
+              Math.abs(dx) * cs + cs - gap * 2,
+              Math.abs(dy) * cs + cs - gap * 2
+            );
+          }
+        }
+
+        // Segments + traveling swallow bulge!
+        for (let i = snake.length - 1; i >= 1; i--) {
+          const s = snake[i];
+          const isBulge = bulgeSet.has(i);
+          const isTail = i === snake.length - 1;
+          const g = isBulge ? Math.max(0, gap - Math.max(1.5, cs * 0.08)) : (isTail ? gap + Math.max(1, cs * 0.1) : gap);
+          ctx.fillStyle = isLcd ? p.ink : (i % 2 === 0 ? '#34d399' : '#1fa876');
+          ctx.beginPath();
+          ctx.roundRect(s.x * cs + g, s.y * cs + g, cs - g * 2, cs - g * 2, Math.max(2, cs * 0.18));
+          ctx.fill();
+
+          if (!isTail && cs >= 15) {
+            const d = Math.max(2, Math.floor(cs * 0.18));
+            ctx.fillStyle = isLcd ? p.bevel : '#09231a';
+            ctx.globalAlpha = isLcd ? 0.5 : 0.25;
+            ctx.fillRect(s.x * cs + (cs - d) / 2, s.y * cs + (cs - d) / 2, d, d);
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        // Distinct Head
+        const hd = snake[0];
+        const hx = hd.x * cs, hy = hd.y * cs;
+        const hg = Math.max(0.5, gap - 1);
+        ctx.fillStyle = isLcd ? p.ink : '#6ee7b7';
+        ctx.beginPath();
+        ctx.roundRect(hx + hg, hy + hg, cs - hg * 2, cs - hg * 2, Math.max(3, cs * 0.26));
+        ctx.fill();
+
+        // Eyes oriented toward direction
+        const es = Math.max(2.2, cs * 0.17);
+        const f = cs * 0.2, sd = cs * 0.2;
+        let e1, e2;
+        if (S.dir === 'right')      { e1 = [hx + cs - f - es, hy + sd]; e2 = [hx + cs - f - es, hy + cs - sd - es]; }
+        else if (S.dir === 'left')  { e1 = [hx + f, hy + sd];           e2 = [hx + f, hy + cs - sd - es]; }
+        else if (S.dir === 'up')    { e1 = [hx + sd, hy + f];           e2 = [hx + cs - sd - es, hy + f]; }
+        else                        { e1 = [hx + sd, hy + cs - f - es]; e2 = [hx + cs - sd - es, hy + cs - f - es]; }
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = isLcd ? p.lcd : '#061510';
+        ctx.fillRect(e1[0], e1[1], es, es);
+        ctx.fillRect(e2[0], e2[1], es, es);
+
+        // Forked tongue flick near food or right after eating
+        const v = DIRS[S.dir];
+        const near = (S.food && Math.abs(S.food.x - (hd.x + v.x)) <= 1 && Math.abs(S.food.y - (hd.y + v.y)) <= 1) ||
+                     (S.bonus && Math.abs(S.bonus.x - (hd.x + v.x)) <= 1 && Math.abs(S.bonus.y - (hd.y + v.y)) <= 1);
+        if (S.mouthTimer > 0 || (near && Math.floor(S.time * 10) % 2 === 0)) {
+          ctx.fillStyle = isLcd ? p.ink : '#fb7185';
+          const tw = Math.max(2, cs * 0.15), tl = Math.max(3, cs * 0.22);
+          if (S.dir === 'right') ctx.fillRect(hx + cs - 1, hy + (cs - tw) / 2, tl, tw);
+          else if (S.dir === 'left') ctx.fillRect(hx - tl + 1, hy + (cs - tw) / 2, tl, tw);
+          else if (S.dir === 'up') ctx.fillRect(hx + (cs - tw) / 2, hy - tl + 1, tw, tl);
+          else ctx.fillRect(hx + (cs - tw) / 2, hy + cs - 1, tw, tl);
+        }
+
+        // Direction guide arrow on READY state so start direction is unmistakable!
+        if (S.mode === 'READY') {
+          const ax = (hd.x + 0.5 + v.x * 1.1) * cs;
+          const ay = (hd.y + 0.5 + v.y * 1.1) * cs;
+          ctx.fillStyle = isLcd ? p.ink : '#fde047';
+          ctx.globalAlpha = 0.45 + 0.5 * Math.abs(Math.sin(S.time * 7));
+          ctx.font = `900 ${Math.max(14, Math.floor(cs * 0.72))}px ${getComputedStyle(el.html).getPropertyValue('--font-mono')}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const ch = S.dir === 'right' ? '▸' : S.dir === 'left' ? '◂' : S.dir === 'up' ? '▴' : '▾';
+          ctx.fillText(ch, ax, ay);
+        }
+        ctx.restore();
+      }
+
+      function render() {
+        if (!S.pal) readPal();
+        const p = S.pal, cs = S.cs, w = COLS * cs, h = ROWS * cs;
+        const l = lvl();
+        const isLcd = S.theme === 'lcd';
+
+        ctx.fillStyle = p.lcd;
+        ctx.fillRect(0, 0, w, h);
+
+        // Matrix grid lines
+        ctx.strokeStyle = p.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 1; x < COLS; x++) { ctx.moveTo(x * cs + 0.5, 0); ctx.lineTo(x * cs + 0.5, h); }
+        for (let y = 1; y < ROWS; y++) { ctx.moveTo(0, y * cs + 0.5); ctx.lineTo(w, y * cs + 0.5); }
+        ctx.stroke();
+
+        // Outer border cue
+        ctx.save();
+        if (l.wrap) {
+          ctx.strokeStyle = p.inkMid;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([Math.max(4, cs * 0.25), Math.max(4, cs * 0.25)]);
+          ctx.globalAlpha = 0.48;
+          ctx.strokeRect(1, 1, w - 2, h - 2);
+        } else {
+          ctx.strokeStyle = isLcd ? p.ink : '#4b6172';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(1, 1, w - 2, h - 2);
+        }
+        ctx.restore();
+
+        drawWrapArrows(l, cs, p);
+
+        for (let i = 0; i < l.walls.length; i++) drawWall(l.walls[i].x, l.walls[i].y, cs, p, isLcd);
+        drawApple(S.food, cs, p, isLcd);
+        drawBonus(S.bonus, cs, p, isLcd);
+        drawSnake(S.snake, cs, p, isLcd);
+
+        // Particles & score popups
+        for (const pt of S.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.max);
+          ctx.fillStyle = pt.color;
+          const sz = Math.max(2, pt.size * cs);
+          ctx.fillRect(pt.x * cs - sz / 2, pt.y * cs - sz / 2, sz, sz);
+          ctx.restore();
+        }
+        for (const pop of S.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (pop.life / pop.max) * 1.3);
+          ctx.fillStyle = pop.color;
+          ctx.font = `900 ${Math.max(12, Math.floor(cs * 0.56))}px ${getComputedStyle(el.html).getPropertyValue('--font-mono')}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pop.text, pop.x * cs, pop.y * cs);
+          ctx.restore();
+        }
+
+        // Brief floating READY label right on canvas
+        if (S.mode === 'READY') {
+          ctx.save();
+          ctx.fillStyle = isLcd ? p.ink : '#fde047';
+          ctx.globalAlpha = 0.85;
+          ctx.font = `900 ${Math.max(16, Math.floor(cs * 0.85))}px ${getComputedStyle(el.html).getPropertyValue('--font-ui')}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(tr('ready'), w / 2, h * 0.22);
+          ctx.restore();
+        }
+      }
+
+      /* =================================================================
+         8. MAIN LOOP
+         ================================================================= */
+      function loop(t) {
+        if (!S.lastT) S.lastT = t;
+        const dt = Math.min(100, Math.max(0, t - S.lastT));
+        S.lastT = t;
+        S.time += dt / 1000;
+
+        if (S.mouthTimer > 0) S.mouthTimer = Math.max(0, S.mouthTimer - dt / 1000);
+
+        if (S.mode === 'READY') {
+          S.readyTimer -= dt / 1000;
+          if (S.readyTimer <= 0) S.mode = 'PLAYING';
+        } else if (S.mode === 'PLAYING') {
+          S.accum += dt;
+          const iv = tickMs();
+          let n = 0;
+          while (S.accum >= iv && S.mode === 'PLAYING' && n < 4) {
+            S.accum -= iv;
+            step(false);
+            n++;
+          }
+          if (S.bonus) {
+            S.bonus.rem -= dt;
+            if (S.bonus.rem <= 0) { S.bonus = null; SFX.bonusMiss(); }
+            syncBonus();
+          }
+        } else if (S.mode === 'TITLE') {
+          // Lively autopilot demo snake crawling right on the home screen!
+          S.accum += dt;
+          if (S.accum >= 165) {
+            S.accum = 0;
+            step(true);
+          }
+        }
+
+        for (let i = S.particles.length - 1; i >= 0; i--) {
+          const p = S.particles[i];
+          p.x += p.vx * (dt / 1000); p.y += p.vy * (dt / 1000); p.life -= dt / 1000;
+          if (p.life <= 0) S.particles.splice(i, 1);
+        }
+        for (let i = S.popups.length - 1; i >= 0; i--) {
+          const p = S.popups[i];
+          p.y -= 1.3 * (dt / 1000); p.life -= dt / 1000;
+          if (p.life <= 0) S.popups.splice(i, 1);
+        }
+
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      /* =================================================================
+         9. UI SYNC, MINI-MAZE LEVEL GRID, I18N & PWA
+         ================================================================= */
+      function syncBonus() {
+        if (S.bonus) {
+          const pct = Math.max(0, Math.min(100, (S.bonus.rem / S.bonus.dur) * 100));
+          el.bonusBar.classList.add('show');
+          el.bonusBar.classList.toggle('urgent', pct < 35);
+          el.bonusText.textContent = `+${bonusValue()}`;
+          el.bonusFill.style.width = `${pct}%`;
+        } else {
+          el.bonusBar.classList.remove('show', 'urgent');
+        }
+      }
+
+      function syncHud() {
+        const l = lvl();
+        el.hudLvl.textContent = `${l.id}/${LEVELS.length}`;
+        el.hudScore.textContent = String(S.score);
+        el.hudBest.textContent = String(S.high);
+        el.goalText.textContent = `${S.foodCount}/${l.goal}`;
+        el.goalFill.style.width = `${Math.min(100, (S.foodCount / l.goal) * 100)}%`;
+        el.modePill.textContent = l.wrap ? tr('wrap') : tr('walled');
+        syncBonus();
+
+        const paused = S.mode === 'PAUSED';
+        el.icoPause.style.display = paused ? 'none' : '';
+        el.icoPlay.style.display = paused ? '' : 'none';
+        if (paused) {
+          el.pauseSub.textContent = `${tr('level')} ${l.id} · ${l.name}`;
+          el.pvScore.textContent = String(S.score);
+          el.pvGoal.textContent = `${S.foodCount}/${l.goal}`;
+          el.pvBest.textContent = String(S.high);
+        }
+      }
+
+      function syncViews() {
+        el.ovTitle.classList.toggle('show', S.mode === 'TITLE');
+        el.ovLevels.classList.toggle('show', S.mode === 'LEVELS');
+        el.ovPause.classList.toggle('show', S.mode === 'PAUSED');
+        el.ovClear.classList.toggle('show', S.mode === 'CLEAR');
+        el.ovOver.classList.toggle('show', S.mode === 'OVER' || S.mode === 'WIN');
+        el.ovIos.classList.toggle('show', S.mode === 'IOS');
+      }
+
+      function applyLang() {
+        const d = I18N[S.lang];
+        el.html.lang = S.lang;
+        el.btnLang.textContent = d.langBtn;
+        el.offlineBadge.textContent = d.offline;
+        el.lblInstall.textContent = d.install;
+        el.hudLvlLabel.textContent = d.level;
+        el.hudScoreLabel.textContent = d.score;
+        el.hudBestLabel.textContent = d.best;
+        el.titleSub.textContent = d.titleSub;
+        el.btnPlayMain.textContent = d.play;
+        el.btnOpenLevels.textContent = `${d.levels} (${S.unlocked}/${LEVELS.length})`;
+        el.levelsTitle.textContent = d.levelsTitle;
+        el.btnLevelsBack.textContent = d.back;
+        el.btnSaveHtml.textContent = d.saveHtml;
+        el.speedRow.querySelectorAll('.spd-btn').forEach((b) => {
+          b.textContent = d[b.dataset.spd];
+          b.classList.toggle('active', b.dataset.spd === S.speed);
+        });
+        el.pauseTitle.textContent = d.paused;
+        el.pkScore.textContent = d.score; el.pkGoal.textContent = d.apples; el.pkBest.textContent = d.best;
+        el.btnResume.textContent = d.resume; el.btnPauseRestart.textContent = d.restart; el.btnPauseLevels.textContent = d.levels;
+        el.ckScore.textContent = d.score; el.ckBonus.textContent = d.bonus; el.ckBest.textContent = d.best;
+        el.btnNext.textContent = d.next; el.btnReplay.textContent = d.replay;
+        el.okScore.textContent = d.score; el.okBest.textContent = d.best; el.okLvl.textContent = d.level;
+        el.btnTryAgain.textContent = d.tryAgain; el.btnOverLevels.textContent = d.levels;
+        el.overRecord.textContent = d.newBest;
+        el.deckHint.textContent = d.deckHint;
+        el.btnDeckLevels.textContent = d.levels;
+        el.btnDeckRestart.textContent = d.restart;
+        el.footHint.textContent = d.footHint;
+        el.iosTitle.textContent = d.iosTitle;
+        el.iosBody.innerHTML = d.iosBody;
+        el.btnIosClose.textContent = d.ok;
+        buildLevelCards();
+        syncHud();
+      }
+
+      function applyTheme(theme) {
+        S.theme = theme === 'neon' ? 'neon' : 'lcd';
+        el.html.setAttribute('data-theme', S.theme);
+        el.lblTheme.textContent = S.theme === 'lcd' ? 'LCD' : 'Neon';
+        el.metaTheme.setAttribute('content', S.theme === 'lcd' ? '#222820' : '#0a1015');
+        store.set(KEY.theme, S.theme);
+        readPal();
+        buildLevelCards();
+        render();
+      }
+
+      function syncSound() {
+        const m = SFX.isMuted();
+        el.icoSoundOn.style.display = m ? 'none' : '';
+        el.icoSoundOff.style.display = m ? '' : 'none';
+        el.btnSound.setAttribute('aria-pressed', String(m));
+      }
+
+      function drawMiniMaze(canvas, level) {
+        const mc = canvas.getContext('2d');
+        const w = canvas.width = COLS * 3;
+        const h = canvas.height = ROWS * 3;
+        mc.fillStyle = S.pal.lcd;
+        mc.fillRect(0, 0, w, h);
+        mc.fillStyle = S.pal.ink;
+        level.walls.forEach((pt) => mc.fillRect(pt.x * 3, pt.y * 3, 3, 3));
+        // Tiny snake indicator inside mini-preview
+        const { x, y, len } = level.spawn;
+        mc.fillStyle = S.theme === 'neon' ? '#34d399' : S.pal.inkMid;
+        for (let i = 0; i < len; i++) mc.fillRect((x - i) * 3, y * 3, 3, 3);
+      }
+
+      function buildLevelCards() {
+        if (!S.pal) readPal();
+        el.lvlGrid.innerHTML = '';
+        LEVELS.forEach((l, idx) => {
+          const locked = l.id > S.unlocked;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lvl-card' + (idx === S.lvlIdx ? ' current' : '');
+          btn.disabled = locked;
+
+          const mini = document.createElement('canvas');
+          mini.className = 'mini-maze';
+          drawMiniMaze(mini, l);
+          btn.appendChild(mini);
+
+          if (locked) {
+            const lk = document.createElement('span');
+            lk.className = 'lock-mark';
+            lk.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 00-8 0v2H7a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2v-8a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z"/></svg>';
+            btn.appendChild(lk);
+          }
+
+          const num = document.createElement('div');
+          num.className = 'lvl-num';
+          num.textContent = `${l.id}`;
+          btn.appendChild(num);
+
+          const stars = document.createElement('div');
+          stars.className = 'lvl-stars';
+          const st = S.stars[l.id] || 0;
+          stars.textContent = locked ? '' : ('★'.repeat(st) + '☆'.repeat(3 - st));
+          btn.appendChild(stars);
+
+          const tag = document.createElement('div');
+          tag.className = 'lvl-tag';
+          tag.textContent = tr(l.tier);
+          btn.appendChild(tag);
+
+          btn.addEventListener('click', () => startLevel(idx, false));
+          el.lvlGrid.appendChild(btn);
+        });
+      }
+
+      /* =================================================================
+         10. CONTROLS, OFFLINE STATUS, INSTALL PROMPT & INIT
+         ================================================================= */
+      const KEYMAP = {
+        ArrowUp: 'up', KeyW: 'up', w: 'up', W: 'up',
+        ArrowDown: 'down', KeyS: 'down', s: 'down', S: 'down',
+        ArrowLeft: 'left', KeyA: 'left', a: 'left', A: 'left',
+        ArrowRight: 'right', KeyD: 'right', d: 'right', D: 'right',
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Space'].includes(e.key) || ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+        SFX.unlock();
+        const dir = KEYMAP[e.code] || KEYMAP[e.key];
+        if (dir) { queueDir(dir); return; }
+
+        if (e.code === 'KeyP' || e.code === 'Escape') {
+          if (S.mode === 'PLAYING') { S.mode = 'PAUSED'; SFX.click(); syncViews(); syncHud(); }
+          else if (S.mode === 'PAUSED') { S.mode = 'PLAYING'; SFX.click(); syncViews(); syncHud(); }
+          else if (S.mode === 'LEVELS' || S.mode === 'IOS') { S.mode = S.prevMode; syncViews(); }
+        } else if (e.code === 'KeyM') {
+          SFX.toggle(); syncSound();
+        } else if (e.code === 'KeyT') {
+          SFX.click(); applyTheme(S.theme === 'lcd' ? 'neon' : 'lcd');
+        } else if (e.code === 'KeyR') {
+          if (S.mode !== 'TITLE' && S.mode !== 'LEVELS') startLevel(S.lvlIdx, false);
+        } else if (e.code === 'Space' || e.code === 'Enter') {
+          if (S.mode === 'TITLE') startLevel(Math.min(LEVELS.length - 1, S.unlocked - 1), false);
+          else if (S.mode === 'PAUSED') { S.mode = 'PLAYING'; syncViews(); syncHud(); }
+          else if (S.mode === 'CLEAR') startLevel(S.lvlIdx + 1, true);
+          else if (S.mode === 'OVER') startLevel(S.lvlIdx, false);
+          else if (S.mode === 'WIN') startLevel(0, false);
+        }
+      }, { passive: false });
+
+      // Fluid continuous touch swipe steering
+      let touchPos = null;
+      el.stage.addEventListener('touchstart', (e) => {
+        if (S.mode === 'PLAYING' || S.mode === 'READY') {
+          touchPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+      }, { passive: true });
+      el.stage.addEventListener('touchmove', (e) => {
+        if (!touchPos || (S.mode !== 'PLAYING' && S.mode !== 'READY')) return;
+        e.preventDefault();
+        const dx = e.touches[0].clientX - touchPos.x;
+        const dy = e.touches[0].clientY - touchPos.y;
+        if (Math.hypot(dx, dy) >= 18) {
+          queueDir(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+          touchPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+      }, { passive: false });
+      el.stage.addEventListener('touchend', () => { touchPos = null; }, { passive: true });
+
+      // D-pad tactile buttons
+      document.querySelectorAll('.pad-btn[data-dir]').forEach((b) => {
+        const d = b.dataset.dir;
+        const down = (e) => { e.preventDefault(); b.classList.add('down'); queueDir(d); };
+        const up = () => b.classList.remove('down');
+        b.addEventListener('pointerdown', down);
+        b.addEventListener('pointerup', up);
+        b.addEventListener('pointerleave', up);
+        b.addEventListener('pointercancel', up);
+      });
+
+      el.padOk.addEventListener('click', () => {
+        SFX.unlock();
+        if (S.mode === 'TITLE') startLevel(Math.min(LEVELS.length - 1, S.unlocked - 1), false);
+        else if (S.mode === 'PLAYING') { S.mode = 'PAUSED'; SFX.click(); syncViews(); syncHud(); }
+        else if (S.mode === 'PAUSED') { S.mode = 'PLAYING'; SFX.click(); syncViews(); syncHud(); }
+        else if (S.mode === 'CLEAR') startLevel(S.lvlIdx + 1, true);
+        else if (S.mode === 'OVER') startLevel(S.lvlIdx, false);
+        else if (S.mode === 'WIN') startLevel(0, false);
+      });
+
+      function openLevels() {
+        SFX.unlock(); SFX.click();
+        S.prevMode = (S.mode === 'LEVELS' || S.mode === 'IOS') ? S.prevMode : S.mode;
+        buildLevelCards();
+        S.mode = 'LEVELS';
+        syncViews();
+      }
+
+      // Buttons
+      el.btnPlayMain.addEventListener('click', () => startLevel(Math.min(LEVELS.length - 1, S.unlocked - 1), false));
+      el.btnOpenLevels.addEventListener('click', openLevels);
+      el.btnDeckLevels.addEventListener('click', openLevels);
+      el.btnPauseLevels.addEventListener('click', openLevels);
+      el.btnOverLevels.addEventListener('click', openLevels);
+      el.btnLevelsBack.addEventListener('click', () => {
+        SFX.click();
+        S.mode = S.prevMode === 'PAUSED' ? 'PAUSED' : 'TITLE';
+        if (S.mode === 'TITLE') resetBoard(0, true);
+        syncViews();
+        syncHud();
+      });
+
+      el.speedRow.querySelectorAll('.spd-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          SFX.unlock(); SFX.click();
+          S.speed = b.dataset.spd;
+          store.set(KEY.speed, S.speed);
+          applyLang();
+        });
+      });
+
+      el.btnPause.addEventListener('click', () => {
+        SFX.unlock();
+        if (S.mode === 'PLAYING') { S.mode = 'PAUSED'; SFX.click(); syncViews(); syncHud(); }
+        else if (S.mode === 'PAUSED') { S.mode = 'PLAYING'; SFX.click(); syncViews(); syncHud(); }
+      });
+      el.btnResume.addEventListener('click', () => { SFX.click(); S.mode = 'PLAYING'; syncViews(); syncHud(); });
+      el.btnPauseRestart.addEventListener('click', () => startLevel(S.lvlIdx, false));
+      el.btnDeckRestart.addEventListener('click', () => startLevel(S.mode === 'TITLE' ? Math.min(LEVELS.length - 1, S.unlocked - 1) : S.lvlIdx, false));
+
+      el.btnNext.addEventListener('click', () => startLevel(S.lvlIdx + 1, true));
+      el.btnReplay.addEventListener('click', () => startLevel(S.lvlIdx, false));
+      el.btnTryAgain.addEventListener('click', () => S.mode === 'WIN' ? startLevel(0, false) : startLevel(S.lvlIdx, false));
+
+      el.btnLang.addEventListener('click', () => {
+        SFX.unlock(); SFX.click();
+        S.lang = S.lang === 'ur' ? 'en' : 'ur';
+        store.set(KEY.lang, S.lang);
+        applyLang();
+        if (S.mode === 'OVER') el.overTitle.textContent = tr('gameOver');
+        if (S.mode === 'WIN') el.overTitle.textContent = tr('allClear');
+      });
+
+      el.btnTheme.addEventListener('click', () => { SFX.unlock(); SFX.click(); applyTheme(S.theme === 'lcd' ? 'neon' : 'lcd'); });
+      el.btnSound.addEventListener('click', () => { SFX.unlock(); SFX.toggle(); syncSound(); });
+
+      if (window.matchMedia('(min-width: 821px) and (hover: hover)').matches) {
+        el.btnPadToggle.style.display = 'inline-flex';
+        el.btnPadToggle.addEventListener('click', () => {
+          SFX.click();
+          S.forcePad = !S.forcePad;
+          el.deck.classList.toggle('force-show', S.forcePad);
+          resize();
+        });
+      }
+
+      // Save standalone offline HTML file
+      async function saveOfflineFile() {
+        SFX.click();
+        let src = '';
+        try { const r = await fetch(location.href); if (r.ok) src = await r.text(); } catch {}
+        if (!src) src = '<!doctype html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([src], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'snake-ii-offline.html';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      el.btnSaveHtml.addEventListener('click', saveOfflineFile);
+      el.btnFootSave.addEventListener('click', saveOfflineFile);
+
+      // PWA Offline status indicator
+      function updateOnline() { el.offlineBadge.classList.toggle('show', !navigator.onLine); }
+      window.addEventListener('online', updateOnline);
+      window.addEventListener('offline', updateOnline);
+      updateOnline();
+
+      // PWA In-App Install Prompt (Android Chrome + iOS Safari)
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      const isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+      if (!isStandalone && isIOS) el.btnInstall.style.display = 'inline-flex';
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        S.deferredInstall = e;
+        if (!isStandalone) el.btnInstall.style.display = 'inline-flex';
+      });
+      window.addEventListener('appinstalled', () => {
+        S.deferredInstall = null;
+        el.btnInstall.style.display = 'none';
+      });
+      el.btnInstall.addEventListener('click', async () => {
+        SFX.click();
+        if (S.deferredInstall) {
+          await S.deferredInstall.prompt();
+          const { outcome } = await S.deferredInstall.userChoice;
+          if (outcome === 'accepted') { S.deferredInstall = null; el.btnInstall.style.display = 'none'; }
+        } else if (isIOS) {
+          S.prevMode = S.mode;
+          S.mode = 'IOS';
+          syncViews();
+        }
+      });
+      el.btnIosClose.addEventListener('click', () => { SFX.click(); S.mode = S.prevMode || 'TITLE'; syncViews(); });
+
+      // Pause cleanly if user switches apps or tabs
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && S.mode === 'PLAYING') { S.mode = 'PAUSED'; syncViews(); syncHud(); }
+      });
+
+      // Init
+      applyTheme(S.theme);
+      syncSound();
+      applyLang();
+      resetBoard(0, true);
+      syncViews();
+      syncHud();
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(el.stage);
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
